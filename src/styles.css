@@ -590,3 +590,77 @@ button.danger-solid:hover:not(:disabled) {
 .delete-msg-btn:hover {
   color: var(--danger) !important; /* Turns red when you hover over it */
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS FIXES
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. Stop the page from scrolling sideways */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* 2. Stack the Navbar */
+  .nav {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+    background: rgba(10, 10, 10, 0.85); /* Darker for mobile readability */
+  }
+
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .nav-right a {
+    font-size: 0.85rem;
+  }
+
+  /* Fix the logo size */
+  .logo-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Fix the sign out button */
+  .nav button.ghost {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  /* 3. Fix the Tagline (FAVS) */
+  .brand-hero {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-right: 0;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .hero-text-group {
+    text-align: center;
+    margin-bottom: -10px; /* Pulls FAVS closer */
+  }
+
+  .hero-top, .hero-sub {
+    font-size: 1.5rem;
+    white-space: normal; /* Allows text to wrap if needed */
+  }
+
+  .hero-favs {
+    font-size: 5rem; /* Much smaller on mobile */
+  }
+
+  /* 4. Adjust the Compose Layout */
+  .compose-layout {
+    min-height: calc(100vh - 140px); /* Accounts for taller mobile navbar */
+  }
+
+  .compose-area {
+    padding-bottom: 1rem;
+  }
+}
