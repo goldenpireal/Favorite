@@ -1,0 +1,592 @@
+@import url('https://fonts.googleapis.com/css2?family=Barriecito&family=League+Spartan:wght@700&display=swap');
+
+:root {
+  --bg: #0e0f13;
+  --card: rgba(23, 25, 34, 0.6); /* Made the card slightly transparent for glass feel */
+  --text: #e7e8ee;
+  --muted: #8a8d99;
+  --accent: #ff6b6b; /* Neon Coral */
+  --danger: #ff5470;
+  --warn: #ffb347;
+}
+
+* { box-sizing: border-box; }
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  /* Changed from #e84a7c to a deeper, darker raspberry pink */
+  background: linear-gradient(135deg, #050505 0%, #8c1f42 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.tag { color: var(--muted); max-width: 34ch; margin: 0 auto; }
+.rules {
+  text-align: left;
+  max-width: 44ch;
+  margin: 1rem auto;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.fine { color: var(--muted); font-size: 0.8rem; }
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.links { display: flex; gap: 1rem; align-items: center; }
+.links a { color: var(--muted); text-decoration: none; }
+.links a:hover { color: var(--text); }
+
+.pad { padding: 1.5rem 1.2rem; max-width: 640px; margin: 0 auto; }
+h1, h2, h3 { margin: 0 0 0.8rem; }
+h3 { margin-top: 1.8rem; }
+
+textarea, input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05); /* Very faint white glass */
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle glass edge */
+  border-radius: 16px; /* Matches the cards */
+  padding: 1.2rem; /* Extra breathing room for typing */
+  font: inherit;
+  resize: vertical;
+  
+  /* The Glass Effect */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Inner shadow to make it look recessed */
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); 
+  transition: all 0.2s ease;
+}
+textarea:focus, input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08); /* Gets slightly brighter */
+  border-color: var(--accent); /* Coral glowing border */
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.2), inset 0 2px 4px rgba(0,0,0,0.2);
+}
+::placeholder {
+  color: rgba(255, 255, 255, 0.55); /* Increased from 0.3 */
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.count, .muted { color: var(--muted); font-size: 0.85rem; }
+.err { color: var(--danger); font-size: 0.9rem; }
+
+/* Base Button - Glassy Neon Coral */
+button {
+  background: rgba(255, 107, 107, 0.15); /* Translucent Coral */
+  color: #ffffff;
+  border: 1px solid rgba(255, 107, 107, 0.6); /* Subtle coral border */
+  border-radius: 999px; /* Fully rounded pill shape */
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  
+  /* The Glass & Glow Magic */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.2); 
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.3);
+  box-shadow: 0 0 25px rgba(255, 107, 107, 0.5); /* Stronger glow on hover */
+  transform: translateY(-1px); /* Slight lift effect */
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px); /* Press down effect */
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Ghost Buttons (Keep them glassy but transparent) */
+button.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--muted);
+  box-shadow: none;
+}
+button.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Danger Button (Glass Red) */
+button.ghost.danger {
+  background: rgba(255, 84, 112, 0.1) !important;
+  border: 1px solid rgba(255, 84, 112, 0.4) !important;
+  color: var(--danger) !important;
+  box-shadow: none !important;
+}
+button.ghost.danger:hover:not(:disabled) {
+  background: rgba(255, 84, 112, 0.25) !important;
+  box-shadow: 0 0 15px rgba(255, 84, 112, 0.3) !important;
+}
+
+.card {
+  background: rgba(20, 22, 30, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 25px rgba(255, 107, 107, 0.1); /* Faint coral glow on hover */
+}
+
+/* Force names to be super bold, bright white, and spaced out */
+.card strong {
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  font-size: 1.05rem; /* Slightly larger name text */
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  color: #ffffff;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.warn { color: var(--warn); font-size: 0.8rem; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.modal {
+  background: var(--card);
+  border: 1px solid #232633;
+  border-radius: 14px;
+  padding: 1.2rem;
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Notification Bell Dropdown */
+.nav-right {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.bell-btn { 
+  position: relative; 
+  background: transparent !important; /* Forces it to stay transparent */
+  border: none !important; 
+  cursor: pointer; 
+  color: #ffffff !important; /* Forces the icon to stay white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+  box-shadow: none !important; /* Kills the orange glow */
+}
+
+.bell-btn:hover {
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: scale(1.1); /* Just the subtle pop */
+}
+.bell-dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; }
+.dropdown {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+  background: rgba(15, 17, 24, 0.85); /* Darker glass for readability */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.2rem;
+  width: 320px;
+  z-index: 100;
+  
+  /* Glass blur & shadow */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Red dot for unread messages */
+.nav-link { position: relative; display: flex; align-items: center; gap: 6px; }
+.inbox-dot { width: 8px; height: 8px; background: var(--danger); border-radius: 50%; }
+
+button.ghost.danger {
+  background: transparent !important;
+  border: 1px solid var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+button.ghost.danger:hover {
+  background: rgba(255, 84, 112, 0.15) !important;
+  color: var(--danger) !important;
+}
+
+/* Fix for the Navbar Links (Inbox, Favorites) */
+.nav-right a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-right a:hover {
+  color: var(--accent) !important; /* Turns neon coral when hovered */
+}
+
+.section-title {
+  text-align: center;
+  margin: 3.5rem 0 1.5rem 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1px;
+}
+
+.counter {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+/* --- BRAND HERO TYPOGRAPHY --- */
+
+.brand-hero {
+  margin-top: 2rem; 
+  padding-bottom: 4rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end; /* Aligns to the right of the text box column */
+  align-items: center; 
+  gap: 1.5rem; 
+  
+  /* REMOVED the width: 100vw breakout so it stays in the center column */
+  
+  color: rgba(255, 255, 255, 0.9);
+  user-select: none;
+  
+  opacity: 0;
+  animation: slideDownFade 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+
+
+.hero-text-group {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  margin-bottom: 0; 
+  flex-shrink: 0; 
+}
+
+@keyframes popUp {
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0); /* Keeps it centered while animating */
+  }
+}
+
+/* Updated animation (no longer needs the -50% horizontal shift) */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-40px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); 
+  }
+}
+
+
+.hero-top {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2.2rem; /* Scaled down slightly to fit the 640px column */
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap; 
+}
+
+.hero-sub {
+  font-family: 'Barriecito', cursive;
+  font-size: 2.2rem; 
+  line-height: 1.1;
+  white-space: nowrap; 
+}
+
+.hero-favs {
+  font-family: 'Barriecito', cursive;
+  font-size: 8rem; /* Scaled down slightly */
+  line-height: 0.75;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* --- COMPOSE PAGE LAYOUT --- */
+.compose-layout {
+  display: flex;
+  flex-direction: column;
+  /* 100vh minus the height of the navbar (~70px) */
+  min-height: calc(100vh - 70px); 
+}
+
+.compose-area {
+  /* This magic property pushes the box all the way to the bottom */
+  margin-top: auto; 
+  padding-bottom: 2rem;
+}
+
+.logo-wrapper {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden; /* Keeps the zoomed image inside the circle */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.nav-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+  /* THIS IS THE ZOOM MAGIC */
+  transform: scale(2); /* Change this number to zoom in more (e.g., 1.8 or 2) */
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* Darker backdrop */
+  backdrop-filter: blur(8px); /* Blurs the page behind it */
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background: rgba(20, 22, 30, 0.85); /* Smoked glass */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  animation: scaleUp 0.2s ease-out;
+}
+
+/* Add this new button style for dangerous actions */
+button.danger-solid {
+  background: rgba(255, 84, 112, 0.2);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  box-shadow: 0 0 15px rgba(255, 84, 112, 0.2);
+}
+button.danger-solid:hover:not(:disabled) {
+  background: var(--danger);
+  color: white;
+  box-shadow: 0 0 25px rgba(255, 84, 112, 0.5);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- CHAT THREAD LAYOUT --- */
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px); /* Fill screen minus navbar */
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  /* Hides scrollbar for clean look */
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+.chat-messages::-webkit-scrollbar { display: none; }
+
+/* --- CHAT BUBBLES --- */
+.bubble {
+  max-width: 100%; 
+  padding: 0.8rem 1.2rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  
+  animation: fadeIn 0.2s ease-out;
+}
+
+.bubble-sent {
+  align-self: flex-end;
+  background: rgba(255, 107, 107, 0.2);
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-received {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-bottom-left-radius: 4px;
+}
+
+/* --- PRESET INPUT AREA --- */
+.chat-input-area {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.preset-pills {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  /* Hides horizontal scrollbar */
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+.preset-pills::-webkit-scrollbar { display: none; }
+
+.pill {
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+.pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--text);
+}
+
+/* --- CHAT MESSAGE DELETE --- */
+.message-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 85%;
+  /* Removed width: fit-content, the parent flex container handles this naturally */
+}
+
+.message-row.is-me {
+  flex-direction: row-reverse;
+}
+
+.delete-msg-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--muted) !important;
+  cursor: pointer;
+  padding: 4px !important;
+  
+  /* THE FIX: Prevent the button from being squished by the bubble */
+  flex-shrink: 0; 
+  
+  /* Make it faintly visible by default so you know it's there */
+  opacity: 0.3; 
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.message-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 85%;
+  width: fit-content; /* This prevents the container from shrinking too small */
+}
+.message-row:hover .delete-msg-btn {
+  opacity: 1; /* Fully visible on hover */
+}
+.delete-msg-btn:hover {
+  color: var(--danger) !important; /* Turns red when you hover over it */
+}

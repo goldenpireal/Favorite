@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react'
+import { supabase } from '../lib/supabase'
+
+export default function Compose() {
+  const [body, setBody] = useState('')
+  const [sendsLeft, setSendsLeft] = useState(5)
+  const [err, setErr] = useState('')
+
+  const load = async () => {
+    const { data: { user } } = await supabase.auth.getUser()
+    if (user) {
+      const today = new Date().toISOString().split('T')[0]
+      const { data: counter } = await supabase
+        .from('daily_counters')
+        .select('sends')
+        .eq('user_id', user.id)
+        .eq('utc_date', today)
+        .single()
+      
+      const used = counter ? counter.sends : 0
+      setSendsLeft(5 - used)
+    }
+  }
+
+  useEffect(() => { load() }, [])
+
+  const send = async () => {
+    setErr('')
+    const { error } = await supabase.rpc('send_message', { p_body: body })
+    if (error) return setErr(error.message)
+    setBody('')
+    load()
+    // Optional: Add a quick success toast/alert here if you want
+  }
+
+  return (
+    <main className="pad compose-layout">
+      
+      {/* 1. The Tagline (Now at the Top) */}
+      <div className="brand-hero">
+        <div className="hero-text-group">
+          <div className="hero-top">The place where</div>
+          <div className="hero-sub">Randoms become</div>
+        </div>
+        <div className="hero-favs">FAVS</div>
+      </div>
+
+      {/* 2. The Compose Box (Now pinned to the bottom) */}
+      <div className="compose-area">
+        <div className="row" style={{ marginBottom: '0.5rem' }}>
+          <h2>Drop a note</h2>
+          <button disabled={!body.trim() || sendsLeft <= 0} onClick={send}>
+            {sendsLeft <= 0 ? 'Limit Reached' : 'Send to the void'}
+          </button>
+        </div>
+
+        <textarea
+          maxLength={250}
+          rows={4}
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          placeholder="250 characters. A thought, a confession, a hello."
+        />
+        <div className="row">
+          <span className="count">{body.length}/250</span>
+          <span className="counter">{sendsLeft} / 5 left today</span>
+        </div>
+        {err && <p className="err">{err}</p>}
+      </div>
+
+    </main>
+  )
+}
