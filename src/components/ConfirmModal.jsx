@@ -1,7 +1,16 @@
+import { useState, useEffect } from 'react'
+
 export default function ConfirmModal({ 
   isOpen, title, message, onConfirm, onCancel, danger, hideCancel,
-  showInput, inputValue, setInputValue, inputPlaceholder 
+  showInput, inputPlaceholder 
 }) {
+  const [inputValue, setInputValue] = useState('')
+
+  // Clear the input every time the modal opens
+  useEffect(() => {
+    if (isOpen) setInputValue('')
+  }, [isOpen])
+
   if (!isOpen) return null;
 
   return (
@@ -16,7 +25,7 @@ export default function ConfirmModal({
           <input
             type="text"
             placeholder={inputPlaceholder || "Enter reason..."}
-            value={inputValue || ''}
+            value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onClick={(e) => e.stopPropagation()}
             style={{ width: '100%', marginBottom: '1.5rem' }}
@@ -31,7 +40,7 @@ export default function ConfirmModal({
           )}
           <button 
             className={danger ? "danger-solid" : ""} 
-            onClick={() => { onConfirm(); onCancel(); }}
+            onClick={() => { onConfirm(showInput ? inputValue : null); onCancel(); }}
           >
             {hideCancel ? 'Okay' : 'Confirm'}
           </button>

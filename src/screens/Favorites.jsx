@@ -53,32 +53,30 @@ export default function Favorites() {
   }
 
   // NEW: Report function for Favorites tab
-const confirmReport = (targetId, name) => {
-  setConfirm({
-    isOpen: true,
-    title: 'Report User',
-    message: `Are you sure you want to report ${name}? They will be blocked immediately and an admin will review their account.`,
-    danger: true,
-    hideCancel: false,
-    showInput: true,
-    inputValue: reportReason,
-    setInputValue: setReportReason,
-    inputPlaceholder: "Why are you reporting them?",
-    action: async () => {
-      const { error } = await supabase.rpc('report_user', { 
-        p_offender: targetId, 
-        p_message: null, 
-        p_reason: reportReason 
-      })
-      
-      if (error) alert(error.message)
-      else alert("Report submitted. The user has been blocked.")
-      
-      setReportReason('') // clear it after
-      load()
-    }
-  })
-}
+  const confirmReport = (targetId, name) => {
+    setConfirm({
+      isOpen: true,
+      title: 'Report User',
+      message: `Are you sure you want to report ${name}? They will be blocked immediately and an admin will review their account.`,
+      danger: true,
+      hideCancel: false,
+      showInput: true,
+      inputPlaceholder: "Why are you reporting them?",
+      // THE FIX: Accept the reason from the modal
+      action: async (reason) => {
+        const { error } = await supabase.rpc('report_user', { 
+          p_offender: targetId, 
+          p_message: null, 
+          p_reason: reason 
+        })
+        
+        if (error) alert(error.message)
+        else alert("Report submitted. The user has been blocked.")
+        
+        load()
+      }
+    })
+  }
 
   const unblockUser = async (targetId) => {
     const { error } = await supabase.rpc('unblock_user', { p_target: targetId })
