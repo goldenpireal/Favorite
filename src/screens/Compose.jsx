@@ -27,11 +27,27 @@ export default function Compose() {
 
   const send = async () => {
     setErr('')
+    
+    // 1. Call the Edge Function first
+    const { data: modData, error: modError } = await supabase.functions.invoke('moderate-message', {
+      body: { text: body }
+    })
+
+    if (modError) {
+      return setErr('Moderation service is currently down. Try again later.')
+    }
+
+    // 2. Block if flagged
+    if (modData?.flagged) {
+      return setErr('Your message contains prohibited language and was not sent.')
+    }
+
+    // 3. Save to database if safe
     const { error } = await supabase.rpc('send_message', { p_body: body })
     if (error) return setErr(error.message)
+    
     setBody('')
     load()
-    // Optional: Add a quick success toast/alert here if you want
   }
 
   return (
