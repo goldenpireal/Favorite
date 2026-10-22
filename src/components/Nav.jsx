@@ -9,6 +9,8 @@ export default function Nav({ onSignOut }) {
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [queuedMessages, setQueuedMessages] = useState(0)
   const [pendingChats, setPendingChats] = useState(0)
+  const [showLogo, setShowLogo] = useState(false) // State for the logo modal
+  
   const location = useLocation()
 
   const checkUnreadNotifs = async () => {
@@ -61,54 +63,90 @@ export default function Nav({ onSignOut }) {
   }, [location.pathname]) 
 
   return (
-    <nav className="nav">
-      <Link to="/" className="brand" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-        {/* The Image Logo */}
-        <div className="logo-wrapper">
-          <img src="/logo.png" alt="FAVS Logo" className="nav-logo" />
-        </div>
-        
-        Favorite
-      </Link>
-      
-      <div className="nav-right">
-        <Link to="/chats" className="nav-link">
-          Chats
-          {pendingChats > 0 && <span className="inbox-dot" />}
-        </Link>
-        <Link to="/queue" className="nav-link">
-          Queue
-          {queuedMessages > 0 && <span className="inbox-dot" />}
+    <>
+      <nav className="nav">
+        <Link to="/" className="brand" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          {/* LOGO: Clicking the image opens the modal, clicking the text goes Home */}
+          <div 
+            className="logo-wrapper" 
+            style={{ cursor: 'zoom-in' }}
+            onClick={(e) => {
+              e.preventDefault(); // Stops navigation to home
+              e.stopPropagation();
+              setShowLogo(true); // Opens the modal
+            }}
+          >
+            <img src="/logo.png" alt="FAVS Logo" className="nav-logo" />
+          </div>
+          Favorite
         </Link>
         
-        <Link to="/inbox" className="nav-link">
-          Inbox
-          {unreadMessages > 0 && <span className="inbox-dot" />}
-        </Link>
-        
-        <Link to="/favorites">Favorites</Link>
-        
-        <div style={{ position: 'relative' }}>
-          <button className="bell-btn" onClick={() => setShowNotifs(!showNotifs)}>
-          <button className="bell-btn" onClick={() => setShowNotifs(!showNotifs)}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            {hasUnread && <span className="bell-dot" />}
-          </button>            
-            {hasUnread && <span className="bell-dot" />}
-          </button>
+        <div className="nav-right">
+          <Link to="/chats" className="nav-link">
+            Chats
+            {pendingChats > 0 && <span className="inbox-dot" />}
+          </Link>
           
-          {showNotifs && (
-            <div className="dropdown">
-              <Notifications close={() => { setShowNotifs(false); checkUnreadNotifs(); }} />
-            </div>
-          )}
-        </div>
+          <Link to="/queue" className="nav-link">
+            Queue
+            {queuedMessages > 0 && <span className="inbox-dot" />}
+          </Link>
+          
+          <Link to="/inbox" className="nav-link">
+            Inbox
+            {unreadMessages > 0 && <span className="inbox-dot" />}
+          </Link>
+          
+          <Link to="/favorites">Favorites</Link>
+          
+          <div style={{ position: 'relative' }}>
+            <button className="bell-btn" onClick={() => setShowNotifs(!showNotifs)}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              {hasUnread && <span className="bell-dot" />}
+            </button>
+            
+            {showNotifs && (
+              <div className="dropdown">
+                <Notifications close={() => { setShowNotifs(false); checkUnreadNotifs(); }} />
+              </div>
+            )}
+          </div>
 
-        <button className="ghost" onClick={onSignOut}>Sign out</button>
-      </div>
-    </nav>
+          <button className="ghost" onClick={onSignOut}>Sign out</button>
+        </div>
+      </nav>
+
+      {/* LOGO MODAL */}
+      {showLogo && (
+        <div className="overlay" onClick={() => setShowLogo(false)}>
+          <div 
+            className="modal" 
+            onClick={(e) => e.stopPropagation()} 
+            style={{ 
+              maxWidth: '400px', 
+              padding: '1.5rem', 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center',
+              background: 'rgba(20, 22, 30, 0.95)'
+            }}
+          >
+            <img 
+              src="/logo.png" 
+              alt="FAVS Logo Full" 
+              style={{ 
+                width: '100%', 
+                borderRadius: '50%', 
+                border: '2px solid rgba(255,255,255,0.1)',
+                boxShadow: '0 0 50px rgba(255, 107, 107, 0.4)' // Coral glow
+              }} 
+            />
+          </div>
+        </div>
+      )}
+    </>
   )
 }
