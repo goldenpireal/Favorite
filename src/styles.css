@@ -676,40 +676,29 @@ button.danger-solid:hover:not(:disabled) {
 }
 
 @media (max-width: 768px) {
-  /* ... keep your existing body overflow-x rule ... */
+  /* ... your navbar CSS above ... */
 
-  /* 1. Make the Navbar much tighter */
-  .nav {
-    flex-direction: column;
-    padding: 0.5rem 0.8rem; /* Reduced from 1rem (Saves vertical space) */
-    gap: 0.4rem; /* Reduced from 1rem (Saves vertical space) */
-    background: rgba(10, 10, 10, 0.85);
+  /* 1. Adjust the layout height for mobile */
+  .compose-layout {
+    min-height: calc(100vh - 120px); /* Slightly shorter to account for mobile nav */
+    padding-bottom: 2rem;
   }
 
-  .brand {
-    font-size: 1.1rem; /* Slightly smaller logo text */
-    gap: 0.4rem;
+  /* 2. Stop the compose area from overlapping the link */
+  .compose-area {
+    margin-top: auto; 
+    margin-bottom: 2rem; /* Pushes the link down so they don't touch */
+    padding-bottom: 0; 
   }
 
-  .logo-wrapper {
-    width: 28px; /* Reduced from 32px */
-    height: 28px;
+  /* 3. Force the link to the bottom center in normal flow */
+  .privacy-corner-link {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    padding-bottom: 1rem;
   }
-
-  .nav-right {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem; /* Tighter spacing between links */
-  }
-
-  .nav-right a {
-    font-size: 0.8rem; /* Smaller link text */
-  }
-
-  .nav button.ghost {
-    padding: 0.3rem 0.8rem;
-    font-size: 0.75rem;
-  }
-
-  /* ... keep your existing brand-hero and compose-layout rules ... */
 }
