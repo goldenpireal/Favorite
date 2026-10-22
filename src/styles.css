@@ -676,12 +676,40 @@ button.danger-solid:hover:not(:disabled) {
 }
 
 @media (max-width: 768px) {
-  .privacy-corner-link {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    display: block;
-    text-align: center;
-    margin-top: 2rem;
+  /* ... keep your existing body overflow-x rule ... */
+
+  /* 1. Make the Navbar much tighter */
+  .nav {
+    flex-direction: column;
+    padding: 0.5rem 0.8rem; /* Reduced from 1rem (Saves vertical space) */
+    gap: 0.4rem; /* Reduced from 1rem (Saves vertical space) */
+    background: rgba(10, 10, 10, 0.85);
   }
+
+  .brand {
+    font-size: 1.1rem; /* Slightly smaller logo text */
+    gap: 0.4rem;
+  }
+
+  .logo-wrapper {
+    width: 28px; /* Reduced from 32px */
+    height: 28px;
+  }
+
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem; /* Tighter spacing between links */
+  }
+
+  .nav-right a {
+    font-size: 0.8rem; /* Smaller link text */
+  }
+
+  .nav button.ghost {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  /* ... keep your existing brand-hero and compose-layout rules ... */
 }
