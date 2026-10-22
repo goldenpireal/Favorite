@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom' // ADDED: For the privacy link
 import { supabase } from '../lib/supabase'
 
 export default function Compose() {
@@ -67,6 +68,11 @@ export default function Compose() {
         </div>
         {err && <p className="err">{err}</p>}
       </div>
+
+      {/* 3. NEW: Privacy Policy Link (Bottom Left) */}
+      <Link to="/privacy" className="privacy-corner-link">
+        Privacy Policy
+      </Link>
 
     </main>
   )

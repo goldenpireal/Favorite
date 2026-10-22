@@ -10,25 +10,38 @@ import Admin from './screens/Admin'
 import Queue from './screens/Queue'
 import Chats from './screens/Chats'
 import ChatThread from './screens/ChatThread'
+import Privacy from './screens/Privacy'
 
 export default function App() {
   const session = useSession()
+
   if (session === undefined) return <p className="center">…</p>
-  if (!session) return <Landing />
 
   return (
     <BrowserRouter>
-      <Nav onSignOut={() => supabase.auth.signOut()} />
-      <Routes>
-        <Route path="/" element={<Compose />} />
-        <Route path="/inbox" element={<Inbox />} />
-        <Route path="/favorites" element={<Favorites />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/queue" element={<Queue />} />
-        <Route path="*" element={<Navigate to="/" />} />
-        <Route path="/chats" element={<Chats />} />
-        <Route path="/chat/:targetId" element={<ChatThread />} />
-      </Routes>
+      {!session ? (
+        /* NOT LOGGED IN ROUTES */
+        <Routes>
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<Landing />} />
+        </Routes>
+      ) : (
+        /* LOGGED IN ROUTES */
+        <>
+          <Nav onSignOut={() => supabase.auth.signOut()} />
+          <Routes>
+            <Route path="/" element={<Compose />} />
+            <Route path="/inbox" element={<Inbox />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/queue" element={<Queue />} />
+            <Route path="/chats" element={<Chats />} />
+            <Route path="/chat/:targetId" element={<ChatThread />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </>
+      )}
     </BrowserRouter>
   )
 }
