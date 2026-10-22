@@ -763,4 +763,16 @@ button.danger-solid:hover:not(:disabled) {
     margin-top: 1rem;
     padding-bottom: 1rem;
   }
+
+  .dropdown {
+    position: fixed !important;
+    top: 120px !important; /* Puts it right below the mobile header */
+    left: 50% !important;
+    transform: translateX(-50%) !important; /* Centers it perfectly */
+    width: 90vw !important; /* Takes up 90% of the phone screen width */
+    max-width: 350px !important;
+    right: auto !important; /* Overrides the desktop 'right: 20px' */
+    z-index: 1000 !important;
+    background: rgba(15, 17, 24, 0.95) !important; /* Darker background for readability */
+  }
 }
