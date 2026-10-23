@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import ConfirmModal from '../components/ConfirmModal'
+import { usePushNotifications } from '../lib/usePushNotifications';
 
 export default function Settings() {
   const [showConfirm, setShowConfirm] = useState(false)
   const [error, setError] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-
+  const { subscribe, isSubscribed, error: pushError } = usePushNotifications();
   const handleDeleteAccount = async () => {
     setIsDeleting(true)
     setError('')
@@ -27,7 +28,20 @@ export default function Settings() {
     <main className="pad">
       <h2>Settings</h2>
       
-      {error && <p className="err" style={{ marginBottom: '1rem' }}>{error}</p>}
+      {error && <p className="err" style={{ marginBottom: '1rem' }}>{pushError}</p>}
+
+        <div className="card" style={{ marginBottom: '2rem' }}>
+        <h3>Notifications</h3>
+        <p className="muted">Get notified when someone favorites your message or sends you a DM.</p>
+        
+        {error && <p className="err">{error}</p>}
+        
+        {!isSubscribed ? (
+          <button onClick={subscribe}>Enable Push Notifications</button>
+        ) : (
+          <p className="muted" style={{ color: 'var(--accent)' }}>✅ Notifications are enabled!</p>
+        )}
+      </div>
 
       <div className="card" style={{ borderColor: 'rgba(255, 84, 112, 0.4)' }}>
         <h3 style={{ color: 'var(--danger)', marginBottom: '0.5rem' }}>Danger Zone</h3>
