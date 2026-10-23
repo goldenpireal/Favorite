@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react' // ADDED: useRef
 import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import Notifications from './Notifications'
@@ -9,9 +9,25 @@ export default function Nav({ onSignOut }) {
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [queuedMessages, setQueuedMessages] = useState(0)
   const [pendingChats, setPendingChats] = useState(0)
-  const [showLogo, setShowLogo] = useState(false) // State for the logo modal
+  const [showLogo, setShowLogo] = useState(false) 
   
   const location = useLocation()
+  
+  // ADDED: Reference to track clicks outside the bell
+  const notifRef = useRef(null)
+
+  // ADDED: Click-away listener
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (showNotifs && notifRef.current && !notifRef.current.contains(event.target)) {
+        setShowNotifs(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [showNotifs])
 
   const checkUnreadNotifs = async () => {
     const { data } = await supabase.from('notifications').select('id').is('read_at', null)
@@ -38,12 +54,20 @@ export default function Nav({ onSignOut }) {
       setQueuedMessages(0)
     }
 
-    // 3. Check Chats (Pending Requests + Unread Messages)
+    // 3. Check Chats (Pending Requests + Unread Messages + Accepted Requests)
     if (location.pathname !== '/chats' && !location.pathname.startsWith('/chat/')) {
       const { data: pending } = await supabase.from('dm_requests').select('id').eq('target_id', user.id).eq('status', 'pending')
       const { data: unread } = await supabase.from('dm_messages').select('id').eq('is_read', false).neq('sender_id', user.id)
       
-      const totalChatActivity = (pending?.length || 0) + (unread?.length || 0)
+      // Check if any of YOUR sent requests were just accepted
+      const { data: accepted } = await supabase
+        .from('notifications')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('type', 'dm_accepted')
+        .is('read_at', null)
+
+      const totalChatActivity = (pending?.length || 0) + (unread?.length || 0) + (accepted?.length || 0)
       setPendingChats(totalChatActivity)
     } else {
       setPendingChats(0)
@@ -99,7 +123,8 @@ export default function Nav({ onSignOut }) {
           
           <Link to="/favorites">Favorites</Link>
           
-          <div style={{ position: 'relative' }}>
+          {/* ADDED: ref={notifRef} to this wrapper div */}
+          <div style={{ position: 'relative' }} ref={notifRef}>
             <button className="bell-btn" onClick={() => setShowNotifs(!showNotifs)}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>

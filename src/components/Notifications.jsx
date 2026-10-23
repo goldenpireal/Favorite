@@ -70,6 +70,20 @@ export default function Notifications({ close }) {
                 )}
               </div>
             )}
+
+              {n.type === 'dm_accepted' && (
+              <div>
+                <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem' }}>
+                  <strong>{n.payload?.target_id ? nicknames[n.payload.target_id] || 'Someone' : 'Someone'}</strong> accepted your chat request!
+                </p>
+                <button onClick={() => { 
+                  if (close) close(); 
+                  window.location.href = `/chat/${n.payload.target_id}`; 
+                }} style={{ padding: '4px 8px', fontSize: '0.8rem' }}>
+                  Open Chat
+                </button>
+              </div>
+            )}
             
             {n.type === 'undelivered' && <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem' }}>Your message drifted away undelivered.</p>}
             
