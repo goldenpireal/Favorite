@@ -119,9 +119,9 @@ export default function Inbox() {
         <h2>Inbox</h2>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <span className="counter">{favsLeft} / 10 favorites left</span>
-          {items.length > 0 && (
-            <button className="ghost danger" style={{ fontSize: '0.8rem' }} onClick={confirmClearAll}>Clear All</button>
-          )}
+{items.length > 0 && (
+  <button className="btn-clear" onClick={confirmClearAll}>Clear All</button>
+)}
         </div>
       </div>
 
@@ -154,15 +154,21 @@ export default function Inbox() {
             </p>
             
             {d.opened_at && !isBlocked && (
-              <div className="row" style={{ marginTop: '15px' }}>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  {!d.favorited_at && (
-                    <button onClick={(e) => { e.stopPropagation(); favorite(d) }}>Favorite</button>
-                  )}
-                  <button className="ghost danger" onClick={(e) => { e.stopPropagation(); confirmBlock(d.messages.sender_id) }}>Block</button>
-                  <button className="ghost" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }} onClick={(e) => { e.stopPropagation(); confirmReport(d.messages.sender_id, d.messages.id) }}>Report</button>
-                </div>
-                <button className="ghost" onClick={(e) => { e.stopPropagation(); confirmDelete(d.id) }}>Delete</button>
+              <div className="inbox-actions">
+                {!d.favorited_at && (
+                  <button onClick={(e) => { e.stopPropagation(); favorite(d) }}>
+                    Favorite
+                  </button>
+                )}
+                <button className="ghost danger" onClick={(e) => { e.stopPropagation(); confirmBlock(d.messages.sender_id) }}>
+                  Block
+                </button>
+                <button className="ghost" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }} onClick={(e) => { e.stopPropagation(); confirmReport(d.messages.sender_id, d.messages.id) }}>
+                  Report
+                </button>
+                <button className="ghost" onClick={(e) => { e.stopPropagation(); confirmDelete(d.id) }}>
+                  Delete
+                </button>
               </div>
             )}
           </div>

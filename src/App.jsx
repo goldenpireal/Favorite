@@ -11,6 +11,8 @@ import Queue from './screens/Queue'
 import Chats from './screens/Chats'
 import ChatThread from './screens/ChatThread'
 import Privacy from './screens/Privacy'
+import Settings from './screens/Settings'
+import FeedbackWidget from './components/FeedbackWidget' 
 
 export default function App() {
   const session = useSession()
@@ -29,6 +31,7 @@ export default function App() {
         /* LOGGED IN ROUTES */
         <>
           <Nav onSignOut={() => supabase.auth.signOut()} />
+            <FeedbackWidget />
           <Routes>
             <Route path="/" element={<Compose />} />
             <Route path="/inbox" element={<Inbox />} />
@@ -37,6 +40,7 @@ export default function App() {
             <Route path="/chats" element={<Chats />} />
             <Route path="/chat/:targetId" element={<ChatThread />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>

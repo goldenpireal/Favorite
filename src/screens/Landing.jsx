@@ -42,8 +42,8 @@ export default function Landing() {
       
       <p className="fine">Be kind. Reports are reviewed. Zero tolerance for abuse.</p>
       {/* NEW: Privacy Link */}
-      <p style={{ marginTop: '1rem' }}>
-        <Link to="/privacy" style={{ color: '#4da6ff', textDecoration: 'underline', fontSize: '0.9rem' }}>
+      <p style={{ marginTop: '1.5rem' }}>
+        <Link to="/privacy" className="landing-privacy-link">
           Privacy Policy
         </Link>
       </p>

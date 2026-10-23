@@ -172,16 +172,20 @@ button.ghost:hover:not(:disabled) {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
-/* Danger Button (Glass Red) */
+/* Danger Button (Glass Red) - Updated for visibility */
 button.ghost.danger {
-  background: rgba(255, 84, 112, 0.1) !important;
-  border: 1px solid rgba(255, 84, 112, 0.4) !important;
-  color: var(--danger) !important;
+  background: rgba(0, 0, 0, 0.5) !important; /* Dark background instead of transparent red */
+  border: 1px solid var(--danger) !important;
+  color: #ffffff !important; /* White text */
+  font-weight: 600;
   box-shadow: none !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
+
 button.ghost.danger:hover:not(:disabled) {
-  background: rgba(255, 84, 112, 0.25) !important;
-  box-shadow: 0 0 15px rgba(255, 84, 112, 0.3) !important;
+  background: var(--danger) !important; /* Solid red on hover */
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(255, 84, 112, 0.4) !important;
 }
 
 .card {
@@ -827,5 +831,190 @@ button.danger-solid:hover:not(:disabled) {
     right: auto !important; /* Overrides the desktop 'right: 20px' */
     z-index: 1000 !important;
     background: rgba(15, 17, 24, 0.95) !important; /* Darker background for readability */
+  }
+}
+
+/* =========================================
+   LANDING PAGE READABILITY (NEW BG FIX)
+   ========================================= */
+
+.center h1 {
+  font-size: 4.5rem; /* Much bigger */
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); /* Strong shadow to pop off the red */
+  margin-bottom: 0.5rem;
+}
+
+.center .tag {
+  font-size: 1.4rem; /* Bigger subtitle */
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 40ch;
+  line-height: 1.5;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  margin-bottom: 2rem;
+}
+
+.center .rules {
+  font-size: 1.15rem; /* Bigger list text */
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.8;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); /* Heavy shadow for the list */
+  background: rgba(0, 0, 0, 0.3); /* Adds a dark tinted box behind the list */
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.center .rules li {
+  margin-bottom: 0.8rem;
+}
+
+/* Make the 18+ checkbox text readable */
+.center label .muted {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Make the fine print readable */
+.center .fine {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  margin-top: 1.5rem;
+}
+
+/* Privacy Policy Link on the Landing Page */
+.landing-privacy-link {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 1.15rem; /* Bigger */
+  font-weight: 700; /* Bolder */
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); /* Shadow to pop against red */
+  transition: all 0.2s ease;
+}
+
+.landing-privacy-link:hover {
+  color: #f0f0f0 !important;
+  text-decoration-color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+}
+
+/* --- INBOX ACTION BUTTONS --- */
+.inbox-actions {
+  display: flex;
+  flex-wrap: wrap; /* Allows buttons to drop to the next line */
+  gap: 8px; /* Spacing between buttons */
+  margin-top: 15px;
+}
+
+.inbox-actions button {
+  flex: 1 1 auto; /* Allows buttons to grow/shrink evenly */
+  white-space: nowrap; /* Prevents text from breaking into two lines */
+  padding: 0.5rem 0.8rem; /* Slightly smaller padding for mobile */
+  font-size: 0.8rem;
+}
+
+/* Make sure the buttons don't stretch too much on PC */
+@media (min-width: 769px) {
+  .inbox-actions button {
+    flex: 0 0 auto; 
+    padding: 0.6rem 1.2rem; /* Standard padding on desktop */
+    font-size: 0.9rem;
+  }
+}
+
+/* Bulletproof Solid Danger Button */
+.btn-clear {
+  background: #ff5470 !important; /* Solid red */
+  color: #ffffff !important; /* Pure white text */
+  border: 1px solid #ff5470 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 84, 112, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-clear:hover {
+  background: #ff3355 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 84, 112, 0.6);
+}
+
+/* --- FEEDBACK WIDGET --- */
+.feedback-wrapper {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.feedback-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.feedback-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.feedback-popup {
+  background: rgba(20, 22, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 320px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  animation: scaleUp 0.2s ease-out;
+}
+
+.feedback-popup textarea {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  width: 100%;
+  resize: none;
+}
+
+@media (max-width: 768px) {
+  .feedback-wrapper {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .feedback-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .feedback-popup {
+    width: calc(100vw - 2rem);
+    max-width: 320px;
   }
 }

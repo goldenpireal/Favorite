@@ -15,7 +15,7 @@ export default function ChatThread() {
   const [myId, setMyId] = useState(null)
   const [error, setError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
-  
+  const [showSuccess, setShowSuccess] = useState(false)
   const [bondScore, setBondScore] = useState(0)
   const [freeReq, setFreeReq] = useState(null)
   const [requesting, setRequesting] = useState(false)
@@ -85,8 +85,13 @@ export default function ChatThread() {
     setRequesting(true)
     const { error } = await supabase.rpc('request_dm', { p_target: targetId, p_stage: 'free' })
     setRequesting(false)
-    if (error) setError(error.message)
-    else load()
+    
+    if (error) {
+      setError(error.message)
+    } else {
+      setShowSuccess(true) // <-- NEW: Trigger the success modal
+      load()
+    }
   }
 
   const respondFreeText = async (accept) => {
@@ -225,6 +230,17 @@ export default function ChatThread() {
         hideCancel={false}
         onConfirm={executeDelete}
         onCancel={() => setConfirm({ isOpen: false, messageId: null })}
+      />
+
+            {/* NEW: Free Text Request Success Modal */}
+      <ConfirmModal 
+        isOpen={showSuccess}
+        title="Request Sent"
+        message="Your request to unlock Free Text has been sent! Waiting for them to accept."
+        danger={false}
+        hideCancel={true}
+        onConfirm={() => setShowSuccess(false)}
+        onCancel={() => setShowSuccess(false)}
       />
 
     </main>

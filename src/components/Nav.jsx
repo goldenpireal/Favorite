@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react' // ADDED: useRef
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import Notifications from './Notifications'
@@ -13,10 +13,10 @@ export default function Nav({ onSignOut }) {
   
   const location = useLocation()
   
-  // ADDED: Reference to track clicks outside the bell
+  // Reference to track clicks outside the bell
   const notifRef = useRef(null)
 
-  // ADDED: Click-away listener
+  // Click-away listener
   useEffect(() => {
     function handleClickOutside(event) {
       if (showNotifs && notifRef.current && !notifRef.current.contains(event.target)) {
@@ -122,8 +122,16 @@ export default function Nav({ onSignOut }) {
           </Link>
           
           <Link to="/favorites">Favorites</Link>
+
+          {/* NEW: Settings Link */}
+          <Link to="/settings" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Settings
+          </Link>
           
-          {/* ADDED: ref={notifRef} to this wrapper div */}
           <div style={{ position: 'relative' }} ref={notifRef}>
             <button className="bell-btn" onClick={() => setShowNotifs(!showNotifs)}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

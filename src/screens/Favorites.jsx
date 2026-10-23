@@ -107,7 +107,17 @@ export default function Favorites() {
         title: 'Cannot Send Request',
         message: error.message,
         danger: true,
-        hideCancel: true,
+        hideCancel: true, // Only show the "Okay" button
+        action: () => {}
+      })
+    } else {
+      // NEW: Show success message
+      setConfirm({
+        isOpen: true,
+        title: 'Request Sent',
+        message: `Your request for ${stage === 'free' ? 'Free Text' : 'Preset Messages'} has been sent successfully. Waiting for them to accept.`,
+        danger: false,
+        hideCancel: true, // Only show the "Okay" button
         action: () => {}
       })
     }

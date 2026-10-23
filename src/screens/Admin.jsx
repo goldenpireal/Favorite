@@ -6,27 +6,41 @@ export default function Admin() {
   const [reports, setReports] = useState([])
   const [flagged, setFlagged] = useState([])
   const [err, setErr] = useState('')
+  const [feedbacks, setFeedbacks] = useState([])
   
   const [confirm, setConfirm] = useState({ isOpen: false, reportId: null, status: '', severity: '' })
   const [confirmRep, setConfirmRep] = useState({ isOpen: false, reporterId: null, action: '' })
+  
+  // State for local UI deletion
+  const [confirmUi, setConfirmUi] = useState({ isOpen: false, type: '', id: null, action: '' })
 
   const load = async () => {
+    // Fetch UNREAD Feedback only
+    const { data: fbData } = await supabase
+      .from('feedback')
+      .select('*')
+      .eq('is_read', false) // <--- Only fetch unread
+      .order('created_at', { ascending: false })
+    setFeedbacks(fbData ?? [])
+    
+    // Fetch UNHIDDEN Reports only
     const { data: rData, error } = await supabase
       .from('reports')
       .select(`
         id, reporter_id, offender_id, status, severity, created_at, reason,
         messages ( body )
       `)
+      .eq('is_hidden', false) // <--- Only fetch unhidden
       .order('created_at', { ascending: false })
     
     if (error) setErr(error.message)
     setReports(rData ?? [])
 
+    // Fetch Flagged
     const { data: fData } = await supabase
       .from('profiles')
       .select('id')
       .eq('flagged_reporter', true)
-    
     setFlagged(fData ?? [])
   }
 
@@ -51,7 +65,29 @@ export default function Admin() {
     load()
   }
 
-  // Helper to render ID with a copy button
+  // NEW: Soft-Delete Handler (Updates DB, doesn't delete)
+  const executeUiAction = async () => {
+    const { type, id, action } = confirmUi
+
+    if (type === 'feedback') {
+      if (action === 'clear') {
+        await supabase.from('feedback').update({ is_read: true }).eq('is_read', false)
+      } else if (action === 'delete') {
+        await supabase.from('feedback').update({ is_read: true }).eq('id', id)
+      }
+    } 
+    else if (type === 'reports') {
+      if (action === 'clear') {
+        await supabase.from('reports').update({ is_hidden: true }).eq('is_hidden', false)
+      } else if (action === 'delete') {
+        await supabase.from('reports').update({ is_hidden: true }).eq('id', id)
+      }
+    }
+    
+    setConfirmUi({ isOpen: false, type: '', id: null, action: '' })
+    load() // Refresh list from DB
+  }
+
   const IdDisplay = ({ label, id }) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '6px 0', fontSize: '0.85rem' }}>
       <span className="muted">{label}:</span>
@@ -83,7 +119,54 @@ export default function Admin() {
         </div>
       )}
 
-      <h3 style={{ marginBottom: '1rem' }}>Reported Messages</h3>
+      {/* FEEDBACK SECTION */}
+      {feedbacks.length > 0 && (
+        <div style={{ marginBottom: '3rem' }}>
+          <div className="row" style={{ marginBottom: '1rem' }}>
+            <h3 style={{ color: 'var(--accent)', margin: 0 }}>User Feedback</h3>
+            <button 
+              className="btn-clear" 
+              onClick={() => setConfirmUi({ isOpen: true, type: 'feedback', action: 'clear' })}
+            >
+              Clear All
+            </button>
+          </div>
+          
+          {feedbacks.map(f => (
+            <div key={f.id} className="card" style={{ borderLeft: '4px solid var(--accent)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '10px' }}>
+                <span className="muted" style={{ fontSize: '0.8rem' }}>
+                  {new Date(f.created_at).toLocaleString()}
+                </span>
+                <IdDisplay label="User ID" id={f.user_id || 'deleted'} />
+              </div>
+              <p style={{ margin: '0 0 15px 0', fontStyle: 'italic', fontSize: '0.95rem' }}>"{f.content}"</p>
+              
+              <button 
+                className="ghost danger" 
+                style={{ fontSize: '0.75rem', padding: '0.3rem 0.8rem' }}
+                onClick={() => setConfirmUi({ isOpen: true, type: 'feedback', id: f.id, action: 'delete' })}
+              >
+                Dismiss
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* REPORTS SECTION */}
+      <div className="row" style={{ marginBottom: '1rem' }}>
+        <h3 style={{ margin: 0 }}>Reported Messages</h3>
+        {reports.length > 0 && (
+          <button 
+            className="btn-clear" 
+            onClick={() => setConfirmUi({ isOpen: true, type: 'reports', action: 'clear' })}
+          >
+            Clear All
+          </button>
+        )}
+      </div>
+      
       {reports.length === 0 && <p className="muted">No reports to review.</p>}
       
       {reports.map((r) => (
@@ -102,7 +185,6 @@ export default function Admin() {
             <IdDisplay label="Offender ID" id={r.offender_id} />
           </div>
 
-          {/* Show the reason if it exists */}
           {r.reason && (
             <div style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '10px', borderRadius: '8px', margin: '10px 0', borderLeft: '3px solid var(--accent)' }}>
               <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>Report Reason:</p>
@@ -116,17 +198,29 @@ export default function Admin() {
             </div>
           )}
 
-          {r.status === 'pending' && (
-            <div style={{ display: 'flex', gap: '10px', marginTop: '15px', flexWrap: 'wrap' }}>
-              <button className="ghost" onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'not_proven' })}>Not Proven</button>
-              <button className="ghost" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }} onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'proven', severity: 'minor' })}>
-                Proven (Minor)
-              </button>
-              <button className="ghost danger" onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'proven', severity: 'grave' })}>
-                Proven (Grave → Ban)
-              </button>
+          <div style={{ display: 'flex', gap: '10px', marginTop: '15px', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {r.status === 'pending' && (
+                <>
+                  <button className="ghost" onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'not_proven' })}>Not Proven</button>
+                  <button className="ghost" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }} onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'proven', severity: 'minor' })}>
+                    Proven (Minor)
+                  </button>
+                  <button className="ghost danger" onClick={() => setConfirm({ isOpen: true, reportId: r.id, status: 'proven', severity: 'grave' })}>
+                    Proven (Grave → Ban)
+                  </button>
+                </>
+              )}
             </div>
-          )}
+            
+            <button 
+              className="ghost danger" 
+              style={{ fontSize: '0.75rem', padding: '0.3rem 0.8rem' }}
+              onClick={() => setConfirmUi({ isOpen: true, type: 'reports', id: r.id, action: 'delete' })}
+            >
+              Dismiss
+            </button>
+          </div>
         </div>
       ))}
 
@@ -146,6 +240,16 @@ export default function Admin() {
         danger={confirmRep.action === 'ban'}
         onConfirm={executeReporterVerdict}
         onCancel={() => setConfirmRep({ isOpen: false })}
+      />
+
+      {/* Modal for Soft Delete */}
+      <ConfirmModal 
+        isOpen={confirmUi.isOpen}
+        title={confirmUi.action === 'clear' ? 'Clear All from View' : 'Dismiss Item'}
+        message="This will remove the items from your dashboard. The database records will remain safely stored for your records."
+        danger={true}
+        onConfirm={executeUiAction}
+        onCancel={() => setConfirmUi({ isOpen: false, type: '', id: null, action: '' })}
       />
     </main>
   )
