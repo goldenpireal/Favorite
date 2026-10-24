@@ -1018,3 +1018,24 @@ button.danger-solid:hover:not(:disabled) {
     max-width: 320px;
   }
 }
+
+/* --- RENAME PENCIL ICON --- */
+.edit-icon-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--muted) !important;
+  cursor: pointer;
+  padding: 4px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+  transition: opacity 0.2s, color 0.2s, transform 0.2s;
+}
+
+.edit-icon-btn:hover {
+  opacity: 1;
+  color: var(--accent) !important;
+  transform: scale(1.1);
+}
