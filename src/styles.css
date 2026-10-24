@@ -543,18 +543,24 @@ button.danger-solid:hover:not(:disabled) {
 
 .bubble-sent {
   align-self: flex-end;
-  background: rgba(255, 107, 107, 0.2);
-  border: 1px solid rgba(255, 107, 107, 0.4);
+  /* Increased opacity from 0.2 to 0.45 for better text contrast */
+  background: rgba(255, 107, 107, 0.45); 
+  border: 1px solid rgba(255, 107, 107, 0.6);
   color: #ffffff;
   border-bottom-right-radius: 4px;
+  backdrop-filter: blur(8px); /* Adds a frosted glass effect */
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .bubble-received {
   align-self: flex-start;
-  background: rgba(255, 255, 255, 0.08);
+  /* Changed from bright white 0.08 to a slightly dark glass at 0.35 */
+  background: rgba(0, 0, 0, 0.35); 
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
   border-bottom-left-radius: 4px;
+  backdrop-filter: blur(8px); /* Adds a frosted glass effect */
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* --- PRESET INPUT AREA --- */
