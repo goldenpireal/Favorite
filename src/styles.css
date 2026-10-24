@@ -645,108 +645,6 @@ button.danger-solid:hover:not(:disabled) {
   box-shadow: 0 0 10px rgba(255, 84, 112, 0.4); /* Red glow */
 }
 
-/* =========================================
-   MOBILE RESPONSIVENESS FIXES
-   ========================================= */
-@media (max-width: 768px) {
-  /* 1. Stop the page from scrolling sideways */
-  body {
-    overflow-x: hidden;
-  }
-
-  /* 2. Stack the Navbar */
-  .nav {
-    flex-direction: column;
-    padding: 1rem;
-    gap: 1rem;
-    background: rgba(10, 10, 10, 0.85); /* Darker for mobile readability */
-  }
-
-  .nav-right {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
-  }
-
-  .nav-right a {
-    font-size: 0.85rem;
-  }
-
-  /* Fix the logo size */
-  .logo-wrapper {
-    width: 32px;
-    height: 32px;
-  }
-
-  /* Fix the sign out button */
-  .nav button.ghost {
-    padding: 0.4rem 1rem;
-    font-size: 0.8rem;
-  }
-
-  /* 3. Fix the Tagline (FAVS) */
-  .brand-hero {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-right: 0;
-    margin-top: 1rem;
-    gap: 0.5rem;
-  }
-
-  .hero-text-group {
-    text-align: center;
-    margin-bottom: -10px; /* Pulls FAVS closer */
-  }
-
-  .hero-top, .hero-sub {
-    font-size: 1.5rem;
-    white-space: normal; /* Allows text to wrap if needed */
-  }
-
-  .hero-favs {
-    font-size: 5rem; /* Much smaller on mobile */
-  }
-
-  /* 4. Adjust the Compose Layout */
-  .compose-layout {
-    min-height: calc(100vh - 140px); /* Accounts for taller mobile navbar */
-  }
-
-  .compose-area {
-    padding-bottom: 1rem;
-  }
-}
-
-/* --- LEGAL LINKS FOOTER --- */
-  .legal-footer-links {
-    position: relative !important;
-    bottom: auto !important;
-    left: auto !important;
-    
-    /* FORCE STACKING ON MOBILE */
-    display: flex !important;
-    flex-direction: column !important; 
-    align-items: center !important;
-    
-    margin-top: 1.5rem;
-    padding-bottom: 1rem;
-    gap: 10px !important;
-  }
-
-  .privacy-corner-link {
-    /* Remove any absolute positioning that might cause them to overlap */
-    position: relative !important; 
-    display: block !important;
-    width: 100%;
-    text-align: center;
-    margin: 0 !important;
-  }
-
-.privacy-corner-link:hover {
-  color: #ffffff !important;
-}
 
 /* =========================================
    MOBILE RESPONSIVENESS FIXES
@@ -827,23 +725,7 @@ button.danger-solid:hover:not(:disabled) {
     padding-bottom: 0; 
   }
 
-.privacy-corner-link {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  font-size: 0.85rem;
-  z-index: 10;
-  
-  /* NEW: White text and underline */
-  color: rgba(255, 255, 255, 0.8) !important;
-  text-decoration: underline !important;
-  text-decoration-color: rgba(255, 255, 255, 0.5) !important;
-  transition: color 0.2s ease;
-}
 
-.privacy-corner-link:hover {
-  color: #ffffff !important;
-}
 
   .dropdown {
     position: fixed !important;
@@ -856,19 +738,18 @@ button.danger-solid:hover:not(:disabled) {
     z-index: 1000 !important;
     background: rgba(15, 17, 24, 0.95) !important; /* Darker background for readability */
   }
-/* --- LEGAL LINKS FOOTER --- */
-/* --- LEGAL LINKS FOOTER --- */
-.legal-footer-links {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  z-index: 10;
-  
-  display: flex;
-  flex-direction: column; /* 👈 THIS MAKES THEM STACK */
-  align-items: flex-start; /* Aligns them to the left */
-  gap: 0.4rem; /* Adjusts the space between the two links */
-}
+
+    /* Make Compose Area Text & Button smaller on mobile */
+  .compose-area h2 {
+    font-size: 1.4rem !important; /* Shrinks "Drop a note" */
+    margin-bottom: 0 !important;
+  }
+
+  .compose-area .row button {
+    font-size: 0.85rem !important; /* Shrinks "Send to the void" text */
+    padding: 0.5rem 1rem !important; /* Shrinks the button pill size */
+  }
+
 }
 
 /* =========================================
@@ -1077,18 +958,57 @@ button.danger-solid:hover:not(:disabled) {
   transform: scale(1.1);
 }
 
-/* --- FORCE LEGAL LINKS TO BE WHITE --- */
-.legal-footer-links a,
+/* =========================================
+   LEGAL FOOTER LINKS (PRIVACY & TOS)
+   ========================================= */
+
+/* 1. Container Layout (Desktop) */
+.legal-footer-links {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%); /* Perfectly centers on PC */
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+}
+
+/* 2. The Links (Desktop & Mobile) */
 .privacy-corner-link,
 .landing-privacy-link {
-  color: #ffffff !important;
+  color: #ffffff !important; /* Forces them white */
   text-decoration: underline !important;
   text-decoration-color: rgba(255, 255, 255, 0.6) !important;
   font-weight: 600 !important;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* Makes them pop off the red */
+  transition: color 0.2s ease;
 }
 
-.legal-footer-links a:hover,
 .privacy-corner-link:hover,
 .landing-privacy-link:hover {
-  color: var(--accent) !important;
+  color: var(--accent) !important; /* Turns coral on hover */
+}
+
+/* 3. Container Layout (Mobile) */
+@media (max-width: 768px) {
+  .legal-footer-links {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important; /* Removes the PC centering */
+    width: 100%;
+    margin-top: 1rem;
+    padding-bottom: 1rem;
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+
+  .privacy-corner-link {
+    font-size: 0.8rem !important; /* Smaller so they fit side-by-side */
+  }
 }

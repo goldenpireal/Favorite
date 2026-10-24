@@ -91,6 +91,7 @@ export default function Compose() {
         <Link to="/privacy" className="privacy-corner-link">
           Privacy Policy
         </Link>
+        <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem' }}>•</span>
         <Link to="/terms" className="privacy-corner-link">
           Terms of Service
         </Link>
