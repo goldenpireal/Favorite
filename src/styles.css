@@ -530,7 +530,8 @@ button.danger-solid:hover:not(:disabled) {
   max-width: 100%; 
   padding: 0.8rem 1.2rem;
   border-radius: 20px;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: 700; 
   line-height: 1.4;
   
   word-wrap: break-word;
@@ -601,19 +602,22 @@ button.danger-solid:hover:not(:disabled) {
 }
 
 .delete-msg-btn {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: var(--muted) !important;
+  background: rgba(0, 0, 0, 0.4) !important; /* Dark subtle background */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Subtle glass border */
+  border-radius: 50%; /* Perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important; /* White icon for contrast */
   cursor: pointer;
-  padding: 4px !important;
+  padding: 6px !important; /* Slightly larger tap target */
   
-  /* THE FIX: Prevent the button from being squished by the bubble */
+  /* THE FIX: Prevent the button from being squished */
   flex-shrink: 0; 
   
-  /* Make it faintly visible by default so you know it's there */
-  opacity: 0.3; 
-  transition: opacity 0.2s, color 0.2s;
+  /* Increased from 0.3 to 0.6 so it's visible even without hovering */
+  opacity: 0.6; 
+  transition: all 0.2s ease;
 }
 
 .message-row {
@@ -626,8 +630,13 @@ button.danger-solid:hover:not(:disabled) {
 .message-row:hover .delete-msg-btn {
   opacity: 1; /* Fully visible on hover */
 }
+
 .delete-msg-btn:hover {
-  color: var(--danger) !important; /* Turns red when you hover over it */
+  background: var(--danger) !important; /* Turns solid red on hover */
+  border-color: var(--danger) !important;
+  color: #ffffff !important; /* Keeps the trash can white */
+  transform: scale(1.1); /* Adds a tiny pop effect */
+  box-shadow: 0 0 10px rgba(255, 84, 112, 0.4); /* Red glow */
 }
 
 /* =========================================
