@@ -44,7 +44,7 @@ export function usePushNotifications() {
           endpoint: sub.endpoint,
           p256dh: sub.keys.p256dh,
           auth: sub.keys.auth
-        }, { onConflict: 'user_id, endpoint' });
+        }, { onConflict: 'user_id,endpoint' });
 
       if (dbError) throw dbError;
       
