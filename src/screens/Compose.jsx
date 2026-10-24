@@ -86,9 +86,15 @@ export default function Compose() {
       </div>
 
       {/* 3. NEW: Privacy Policy Link (Bottom Left) */}
-      <Link to="/privacy" className="privacy-corner-link">
-        Privacy Policy
-      </Link>
+      {/* LEGAL LINKS */}
+      <div className="legal-footer-links">
+        <Link to="/privacy" className="privacy-corner-link">
+          Privacy Policy
+        </Link>
+        <Link to="/terms" className="privacy-corner-link">
+          Terms of Service
+        </Link>
+      </div>
 
     </main>
   )

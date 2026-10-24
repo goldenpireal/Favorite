@@ -14,6 +14,7 @@ import Privacy from './screens/Privacy'
 import Settings from './screens/Settings'
 import FeedbackWidget from './components/FeedbackWidget' 
 import AdminRoute from './components/AdminRoute'
+import Terms from './screens/Terms'
 
 export default function App() {
   const session = useSession()
@@ -26,6 +27,7 @@ export default function App() {
         /* NOT LOGGED IN ROUTES */
         <Routes>
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<Landing />} />
         </Routes>
       ) : (
@@ -50,6 +52,7 @@ export default function App() {
             
             <Route path="/settings" element={<Settings />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} /> 
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </>

@@ -719,21 +719,30 @@ button.danger-solid:hover:not(:disabled) {
   }
 }
 
-.privacy-corner-link {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  z-index: 10;
-  
-  /* Increased size and weight for PC */
-  font-size: 1.05rem; 
-  font-weight: 600;
-  
-  color: rgba(255, 255, 255, 0.9) !important;
-  text-decoration: underline !important;
-  text-decoration-color: rgba(255, 255, 255, 0.6) !important;
-  transition: color 0.2s ease;
-}
+/* --- LEGAL LINKS FOOTER --- */
+  .legal-footer-links {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    
+    /* FORCE STACKING ON MOBILE */
+    display: flex !important;
+    flex-direction: column !important; 
+    align-items: center !important;
+    
+    margin-top: 1.5rem;
+    padding-bottom: 1rem;
+    gap: 10px !important;
+  }
+
+  .privacy-corner-link {
+    /* Remove any absolute positioning that might cause them to overlap */
+    position: relative !important; 
+    display: block !important;
+    width: 100%;
+    text-align: center;
+    margin: 0 !important;
+  }
 
 .privacy-corner-link:hover {
   color: #ffffff !important;
@@ -847,6 +856,19 @@ button.danger-solid:hover:not(:disabled) {
     z-index: 1000 !important;
     background: rgba(15, 17, 24, 0.95) !important; /* Darker background for readability */
   }
+/* --- LEGAL LINKS FOOTER --- */
+/* --- LEGAL LINKS FOOTER --- */
+.legal-footer-links {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 10;
+  
+  display: flex;
+  flex-direction: column; /* 👈 THIS MAKES THEM STACK */
+  align-items: flex-start; /* Aligns them to the left */
+  gap: 0.4rem; /* Adjusts the space between the two links */
+}
 }
 
 /* =========================================
@@ -1053,4 +1075,20 @@ button.danger-solid:hover:not(:disabled) {
   opacity: 1;
   color: var(--accent) !important;
   transform: scale(1.1);
+}
+
+/* --- FORCE LEGAL LINKS TO BE WHITE --- */
+.legal-footer-links a,
+.privacy-corner-link,
+.landing-privacy-link {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(255, 255, 255, 0.6) !important;
+  font-weight: 600 !important;
+}
+
+.legal-footer-links a:hover,
+.privacy-corner-link:hover,
+.landing-privacy-link:hover {
+  color: var(--accent) !important;
 }
