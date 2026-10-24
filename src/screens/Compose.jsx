@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom' // ADDED: For the privacy link
 import { supabase } from '../lib/supabase'
 import FeedbackWidget from '../components/FeedbackWidget'
+import Onboarding from '../components/Onboarding'
 
 export default function Compose() {
   const [body, setBody] = useState('')
   const [sendsLeft, setSendsLeft] = useState(5)
   const [err, setErr] = useState('')
+  const [showIntro, setShowIntro] = useState(false)
 
   const load = async () => {
     const { data: { user } } = await supabase.auth.getUser()
@@ -23,6 +25,14 @@ export default function Compose() {
       setSendsLeft(5 - used)
     }
   }
+
+  useEffect(() => {
+    // Check if they have seen the intro before
+    const hasSeenIntro = localStorage.getItem('hasSeenFavoriteIntro')
+    if (!hasSeenIntro) {
+      setShowIntro(true)
+    }
+  }, [])
 
   useEffect(() => { load() }, [])
 
@@ -53,7 +63,7 @@ export default function Compose() {
 
   return (
     <main className="pad compose-layout">
-      
+      {showIntro && <Onboarding onComplete={() => setShowIntro(false)} />}
       {/* 1. The Tagline (Now at the Top) */}
       <div className="brand-hero">
         <div className="hero-text-group">
@@ -99,7 +109,7 @@ export default function Compose() {
       </div>
 
         <FeedbackWidget />
-        
+
     </main>
   )
 }

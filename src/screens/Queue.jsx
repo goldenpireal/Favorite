@@ -24,7 +24,7 @@ export default function Queue() {
 
   return (
     <main className="pad">
-      <h2>Drifting in the Void</h2>
+      <h2>The Void</h2>
       <p className="muted" style={{ marginBottom: '2rem' }}>
         These messages are waiting to be delivered to a stranger.
       </p>

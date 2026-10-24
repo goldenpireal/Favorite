@@ -112,7 +112,7 @@ export default function Nav({ onSignOut }) {
           </Link>
           
           <Link to="/queue" className="nav-link">
-            Queue
+            Void
             {queuedMessages > 0 && <span className="inbox-dot" />}
           </Link>
           
