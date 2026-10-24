@@ -12,7 +12,6 @@ import Chats from './screens/Chats'
 import ChatThread from './screens/ChatThread'
 import Privacy from './screens/Privacy'
 import Settings from './screens/Settings'
-import FeedbackWidget from './components/FeedbackWidget' 
 import AdminRoute from './components/AdminRoute'
 import Terms from './screens/Terms'
 
@@ -34,7 +33,6 @@ export default function App() {
         /* LOGGED IN ROUTES */
         <>
           <Nav onSignOut={() => supabase.auth.signOut()} />
-          <FeedbackWidget />
           <Routes>
             <Route path="/" element={<Compose />} />
             <Route path="/inbox" element={<Inbox />} />

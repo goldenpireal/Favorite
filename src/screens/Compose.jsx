@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom' // ADDED: For the privacy link
 import { supabase } from '../lib/supabase'
+import FeedbackWidget from '../components/FeedbackWidget'
 
 export default function Compose() {
   const [body, setBody] = useState('')
@@ -84,7 +85,7 @@ export default function Compose() {
         </div>
         {err && <p className="err">{err}</p>}
       </div>
-
+      
       {/* 3. NEW: Privacy Policy Link (Bottom Left) */}
       {/* LEGAL LINKS */}
       <div className="legal-footer-links">
@@ -97,6 +98,8 @@ export default function Compose() {
         </Link>
       </div>
 
+        <FeedbackWidget />
+        
     </main>
   )
 }
