@@ -83,7 +83,7 @@ export default function Notifications({ close }) {
                   Open Chat
                 </button>
               </div>
-            )}
+            )} 
             
             {n.type === 'undelivered' && <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem' }}>Your message drifted away undelivered.</p>}
             
