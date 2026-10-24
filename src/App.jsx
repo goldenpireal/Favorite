@@ -13,6 +13,7 @@ import ChatThread from './screens/ChatThread'
 import Privacy from './screens/Privacy'
 import Settings from './screens/Settings'
 import FeedbackWidget from './components/FeedbackWidget' 
+import AdminRoute from './components/AdminRoute'
 
 export default function App() {
   const session = useSession()
@@ -31,7 +32,7 @@ export default function App() {
         /* LOGGED IN ROUTES */
         <>
           <Nav onSignOut={() => supabase.auth.signOut()} />
-            <FeedbackWidget />
+          <FeedbackWidget />
           <Routes>
             <Route path="/" element={<Compose />} />
             <Route path="/inbox" element={<Inbox />} />
@@ -39,7 +40,14 @@ export default function App() {
             <Route path="/queue" element={<Queue />} />
             <Route path="/chats" element={<Chats />} />
             <Route path="/chat/:targetId" element={<ChatThread />} />
-            <Route path="/admin" element={<Admin />} />
+            
+            {/* ONLY ONE ADMIN ROUTE, AND IT IS PROTECTED */}
+            <Route path="/admin" element={
+              <AdminRoute>
+                <Admin />
+              </AdminRoute>
+            } />
+            
             <Route path="/settings" element={<Settings />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<Navigate to="/" />} />
