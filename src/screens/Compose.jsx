@@ -9,7 +9,8 @@ export default function Compose() {
   const [sendsLeft, setSendsLeft] = useState(5)
   const [err, setErr] = useState('')
   const [showIntro, setShowIntro] = useState(false)
-
+  const [animationKey, setAnimationKey] = useState(0)
+  
   const load = async () => {
     const { data: { user } } = await supabase.auth.getUser()
     if (user) {
@@ -63,9 +64,14 @@ export default function Compose() {
 
   return (
     <main className="pad compose-layout">
-      {showIntro && <Onboarding onComplete={() => setShowIntro(false)} />}
+
+      {showIntro && <Onboarding onComplete={() => {
+        setShowIntro(false);
+        setAnimationKey(prev => prev + 1); // Replays the tagline animation
+      }} />}
+
       {/* 1. The Tagline (Now at the Top) */}
-      <div className="brand-hero">
+      <div className="brand-hero" key={animationKey}>
         <div className="hero-text-group">
           <div className="hero-top">The place where</div>
           <div className="hero-sub">Randoms become</div>

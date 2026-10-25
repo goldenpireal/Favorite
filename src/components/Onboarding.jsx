@@ -5,7 +5,7 @@ export default function Onboarding({ onComplete }) {
   const [isSending, setIsSending] = useState(false)
   
   // Changed from boolean to step counter to handle 3 screens
-  const [step, setStep] = useState(1) 
+  const [step, setStep] = useState(0) 
   const [mockName, setMockName] = useState('')
   const handleSend = () => {
     if (!mockMessage.trim()) return
@@ -34,6 +34,38 @@ export default function Onboarding({ onComplete }) {
         textAlign: 'center'
       }}>
         
+                {/* STEP 0: WELCOME / SKIP PROMPT */}
+        {step === 0 && (
+          <div style={{ animation: 'scaleUp 0.4s ease-out', padding: '1rem 0' }}>
+            <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--accent)', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
+              Are you already a Fav?
+            </h1>
+            
+            <p className="muted" style={{ fontSize: '1.1rem', lineHeight: '1.6', fontWeight: '500', marginBottom: '2.5rem' }}>
+              We built a quick interactive guide to show you how the void works, how to build bonds, and how to reach resonance. 
+              <br/><br/>
+              Do you want a tour, or do you want to jump right in?
+            </p>
+
+            <div className="row" style={{ justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <button 
+                className="ghost" 
+                onClick={finishOnboarding}
+                style={{ padding: '0.8rem 1.5rem', fontSize: '1rem' }}
+              >
+                Skip & Enter
+              </button>
+              
+              <button 
+                onClick={() => setStep(1)}
+                style={{ padding: '0.8rem 2rem', fontSize: '1rem', background: 'var(--accent)', color: '#fff', border: '1px solid var(--accent)' }}
+              >
+                Continue Guide
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* STEP 1: THE COMPOSE BOX */}
         {step === 1 && (
           <>
@@ -497,7 +529,16 @@ export default function Onboarding({ onComplete }) {
         {/* STEP 12: THE BOND SYSTEM */}
         {step === 12 && (
           <div style={{ animation: 'scaleUp 0.4s ease-out', textAlign: 'left' }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '1rem', color: '#ffffff' }}>Your Favorites</h2>
+                        {/* Header with mobile-only button */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+              <h2 style={{ margin: 0, color: '#ffffff', textAlign: 'left', fontSize: '1.5rem' }}>Your Favorites</h2>
+              <button 
+                className="mobile-resonance-btn"
+                onClick={() => setStep(13)}
+              >
+                Resonance ?
+              </button>
+            </div>
             
             {/* Recreating the actual Favorites Card, now pending */}
             <div className="card" style={{ background: 'rgba(15, 17, 24, 0.85)' }}>
@@ -552,7 +593,7 @@ export default function Onboarding({ onComplete }) {
               </p>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+            <div className="desktop-resonance-btn" style={{ textAlign: 'center', marginTop: '2rem' }}>
               <button onClick={() => setStep(13)} style={{ fontSize: '1.1rem', padding: '0.8rem 2.5rem' }}>
                 What happens at Resonance? 
               </button>

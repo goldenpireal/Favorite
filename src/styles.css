@@ -1012,3 +1012,28 @@ button.danger-solid:hover:not(:disabled) {
     font-size: 0.8rem !important; /* Smaller so they fit side-by-side */
   }
 }
+
+/* Hide the mobile button by default (PC) */
+.mobile-resonance-btn {
+  display: none;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  /* Hide the big bottom button on mobile */
+  .desktop-resonance-btn {
+    display: none !important;
+  }
+  
+  /* Show the small header button on mobile */
+  .mobile-resonance-btn {
+    display: block;
+  }
+}
