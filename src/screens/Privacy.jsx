@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 // ---- Fill these in before publishing -------------------------------------
 const CONTACT_EMAIL = "randomfavoritee@gmail.com";
 const GRIEVANCE_CONTACT = ""; // optional: name of the grievance contact
-const LAST_UPDATED = "October 24, 2026";
+const LAST_UPDATED = "October 25, 2026";
 // ---------------------------------------------------------------------------
 
 const styles = {
@@ -48,6 +48,7 @@ const styles = {
 
 function Section({ title, children }) {
   return (
+
     <section>
       <h2 style={styles.h2}>{title}</h2>
       {children}
@@ -81,6 +82,11 @@ export default function Privacy() {
           This policy explains what information Favorite collects, how we use it, who we share it
           with, and the choices you have. By signing in, you agree to this Policy and our Terms of
           Service.
+        </p>
+
+        <h3 style={{ marginTop: '2rem', marginBottom: '1rem', fontSize: '1.4rem' }}>Early Access & Beta Testing</h3>
+        <p style={{ marginBottom: '1.5rem' }}>
+          Favorite is currently in an active development phase. While we strive to protect your data and adhere to this policy, you acknowledge that this is a beta environment. Features may change, and we may occasionally reset or modify data for testing and debugging purposes. We advise against sharing highly sensitive personal information.
         </p>
 
         <Section title="1. Who We Are">
@@ -268,9 +274,9 @@ export default function Privacy() {
               credentials.
             </li>
             <li style={styles.li}>
-              <strong>OpenAI:</strong> when you send a note, its text is sent to OpenAI’s moderation
-              service to check for harmful content before the note is accepted. We do not send your
-              email or account details with it. See{" "}
+              <strong>OpenAI:</strong> We share text snippets with OpenAI solely for content moderation 
+              via their API. As per OpenAI's API policies, data sent through their API is not used to
+               train their models See{" "}
               <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noreferrer">
                 OpenAI’s privacy policy
               </a>

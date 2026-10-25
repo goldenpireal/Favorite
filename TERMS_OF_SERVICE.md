@@ -1,8 +1,11 @@
 # Terms of Service for Favorite
 
-**Last Updated:** October 24, 2026
+**Last Updated:** October 25, 2026
 
 Welcome to Favorite. By signing in or using the app, you agree to these Terms and to our Privacy Policy. If you don't agree, please don't use Favorite.
+
+## Beta Service Disclaimer
+The Service is provided as a beta product. It may contain bugs, errors, or inaccuracies. We do not guarantee that the Service will be uninterrupted, secure, or error-free. You agree that we shall not be liable for any loss of data, downtime, or damages resulting from the use of this early development build.
 
 ## 1. Eligibility
 You must be at least **18 years old** to use Favorite. When you sign in, you confirm that you are 18 or older by ticking the age checkbox. We do not knowingly allow minors on the platform, and we will remove accounts we believe belong to someone under 18.

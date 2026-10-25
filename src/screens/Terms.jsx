@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 // ---- Fill these in before publishing -------------------------------------
 const CONTACT_EMAIL = "randomfavoritee@gmail.com";
 const GRIEVANCE_CONTACT = ""; // optional: name of the grievance contact
-const LAST_UPDATED = "October 24, 2026";
+const LAST_UPDATED = "October 25, 2026";
 // ---------------------------------------------------------------------------
 
 const styles = {
@@ -80,6 +80,11 @@ export default function Terms() {
         <p style={styles.p}>
           Welcome to Favorite. By signing in or using the app, you agree to these Terms and to our
           Privacy Policy. If you don’t agree, please don’t use Favorite.
+        </p>
+
+        <h3 style={{ marginTop: '2rem', marginBottom: '1rem', fontSize: '1.4rem' }}>Beta Service Disclaimer</h3>
+        <p style={{ marginBottom: '1.5rem' }}>
+          The Service is provided as a beta product. It may contain bugs, errors, or inaccuracies. We do not guarantee that the Service will be uninterrupted, secure, or error-free. You agree that we shall not be liable for any loss of data, downtime, or damages resulting from the use of this early development build.
         </p>
 
         <Section title="1. Eligibility">

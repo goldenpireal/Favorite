@@ -41,6 +41,28 @@ export default function Landing() {
       </button>
       
       <p className="fine">Be kind. Reports are reviewed. Zero tolerance for abuse.</p>
+
+      {/* WARNING BANNER */}
+      <div style={{
+        background: 'rgba(255, 84, 112, 0.05)', // Much more translucent
+        backdropFilter: 'blur(12px)',           // Frosted glass effect
+        WebkitBackdropFilter: 'blur(12px)',
+        border: '1px solid rgba(255, 84, 112, 0.4)', // Subtle coral border
+        borderRadius: '16px',                    // Slightly rounder
+        padding: '1.5rem',                       // More breathing room
+        margin: '1.5rem auto',
+        maxWidth: '420px',
+        textAlign: 'center',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)' // Adds a slight lift
+      }}>
+        <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--danger)', fontSize: '1.4rem' }}>
+          ⚠️ Early Development Build
+        </h3>
+        <p className="muted" style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.5, color: '#ffffff' }}>
+          Favorite is currently in active development. Features are subject to change, and we cannot guarantee 100% uptime or data persistence yet. Please do not share sensitive information.
+        </p>
+      </div>
+
       {/* NEW: Privacy Link */}
       <p style={{ marginTop: '1.5rem', display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
         <Link to="/privacy" className="landing-privacy-link">

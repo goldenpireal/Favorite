@@ -1,8 +1,12 @@
 # Privacy Policy for Favorite
 
-**Last Updated:** October 24, 2026
+**Last Updated:** October 25, 2026
 
 This policy explains what information Favorite collects, how we use it, who we share it with, and the choices you have. By signing in, you agree to this Policy and our Terms of Service.
+
+## Early Access and Beta Testing
+Favorite is currently in an active development phase. While we strive to protect your data and adhere to this policy, you acknowledge that this is a beta environment. Features may change, and we may occasionally reset or modify data for testing and debugging purposes. We advise against sharing highly sensitive personal information.
+
 
 ## 1. Who We Are
 Favorite ("we", "us") runs this service. You can reach us at **randomfavoritee@gmail.com**.
@@ -73,7 +77,7 @@ We rely on the following providers to run Favorite. They process data on our beh
 - **Supabase:** our database, authentication, and server functions. Your account records, notes, and chats are stored in Supabase's cloud, on servers in Mumbai, India.
 - **Vercel:** hosts the website.
 - **Google:** provides sign-in. Google handles your password and login credentials.
-- **OpenAI:** when you send a note, its text is sent to OpenAI's moderation service to check for harmful content before the note is accepted. We do not send your email or account details with it. [Confirm and link OpenAI's data handling terms.]
+- **OpenAI:** We share text snippets with OpenAI solely for content moderation via their API. As per OpenAI's API policies, data sent through their API is not used to train their models
 - **Browser push services:** if you enable notifications, notification contents pass through the push service run by your browser or device vendor (such as Google, Mozilla, or Apple) to reach your device. They are encrypted using the keys described above.
 
 Your account records, notes, and chats are stored in India. Some of our providers (OpenAI for moderation, Google for sign-in, Vercel's hosting network, and browser push services) may process data outside India. We may also disclose information if required by law, court order, or a valid government request, or to protect the safety of users or the service.
